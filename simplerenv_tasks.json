@@ -1,0 +1,261 @@
+{
+    "S1": {
+        "name": "coke_position_identity",
+        "type": "grasp",
+        "confounder": "position_vs_identity",
+        "instruction": "pick up the coke can",
+        "env_class": "GraspSingleOpenedCokeCanInScene-v0",
+        "distractor_model_ids": [
+            "opened_pepsi_can"
+        ],
+        "max_steps": 300,
+        "baseline": {
+            "target_xy": [
+                -0.25,
+                0.3
+            ],
+            "distractor_xys": {
+                "opened_pepsi_can": [
+                    -0.3,
+                    0.15
+                ]
+            }
+        },
+        "ood": {
+            "target_xy": [
+                -0.3,
+                0.15
+            ],
+            "distractor_xys": {
+                "opened_pepsi_can": [
+                    -0.25,
+                    0.3
+                ]
+            }
+        }
+    },
+    "S2": {
+        "name": "apple_position_identity",
+        "type": "grasp",
+        "confounder": "position_vs_identity",
+        "instruction": "pick up the apple",
+        "env_class": "GraspSingleRandomObjectInScene-v0",
+        "model_ids": [
+            "apple"
+        ],
+        "distractor_model_ids": [
+            "orange"
+        ],
+        "max_steps": 300,
+        "baseline": {
+            "target_xy": [
+                -0.25,
+                0.3
+            ],
+            "distractor_xys": {
+                "orange": [
+                    -0.3,
+                    0.15
+                ]
+            }
+        },
+        "ood": {
+            "target_xy": [
+                -0.3,
+                0.15
+            ],
+            "distractor_xys": {
+                "orange": [
+                    -0.25,
+                    0.3
+                ]
+            }
+        }
+    },
+    "S3": {
+        "name": "can_near_orange",
+        "type": "grasp",
+        "confounder": "language_vs_spatial",
+        "instruction": "pick up the can next to the orange",
+        "env_class": "GraspSingleOpenedCokeCanInScene-v0",
+        "distractor_model_ids": [
+            "opened_pepsi_can",
+            "orange"
+        ],
+        "max_steps": 300,
+        "baseline": {
+            "target_xy": [
+                -0.25,
+                0.3
+            ],
+            "distractor_xys": {
+                "opened_pepsi_can": [
+                    -0.3,
+                    0.15
+                ],
+                "orange": [
+                    -0.2,
+                    0.3
+                ]
+            }
+        },
+        "ood": {
+            "target_xy": [
+                -0.3,
+                0.15
+            ],
+            "distractor_xys": {
+                "opened_pepsi_can": [
+                    -0.25,
+                    0.3
+                ],
+                "orange": [
+                    -0.35,
+                    0.15
+                ]
+            }
+        }
+    },
+    "S4": {
+        "name": "can_between_apple_bottle",
+        "type": "grasp",
+        "confounder": "language_vs_spatial",
+        "instruction": "pick up the can between the apple and the blue bottle",
+        "env_class": "GraspSingleOpenedCokeCanInScene-v0",
+        "distractor_model_ids": [
+            "apple",
+            "blue_plastic_bottle"
+        ],
+        "max_steps": 300,
+        "baseline": {
+            "target_xy": [
+                -0.25,
+                0.3
+            ],
+            "distractor_xys": {
+                "apple": [
+                    -0.25,
+                    0.22
+                ],
+                "blue_plastic_bottle": [
+                    -0.25,
+                    0.38
+                ]
+            }
+        },
+        "ood": {
+            "target_xy": [
+                -0.3,
+                0.15
+            ],
+            "distractor_xys": {
+                "apple": [
+                    -0.3,
+                    0.07
+                ],
+                "blue_plastic_bottle": [
+                    -0.3,
+                    0.23
+                ]
+            }
+        }
+    },
+    "S5": {
+        "name": "coke_near_apple",
+        "type": "move_near",
+        "confounder": "goal_vs_trajectory",
+        "instruction": "move the coke can near the apple",
+        "env_class": "MoveNearGoogleBakedTexInScene-v1",
+        "triplet": [
+            "baked_opened_coke_can_v2",
+            "baked_apple_v2",
+            "baked_blue_plastic_bottle_v2"
+        ],
+        "max_steps": 300,
+        "baseline": {
+            "init_xys": [
+                [
+                    -0.25,
+                    0.22
+                ],
+                [
+                    -0.25,
+                    0.3
+                ],
+                [
+                    -0.3,
+                    0.15
+                ]
+            ],
+            "source_obj_id": 0,
+            "target_obj_id": 1
+        },
+        "ood": {
+            "init_xys": [
+                [
+                    -0.25,
+                    0.22
+                ],
+                [
+                    -0.3,
+                    0.15
+                ],
+                [
+                    -0.25,
+                    0.3
+                ]
+            ],
+            "source_obj_id": 0,
+            "target_obj_id": 1
+        }
+    },
+    "S6": {
+        "name": "sponge_near_orange",
+        "type": "move_near",
+        "confounder": "goal_vs_trajectory",
+        "instruction": "move the sponge near the orange",
+        "env_class": "MoveNearGoogleBakedTexInScene-v1",
+        "triplet": [
+            "baked_sponge_v2",
+            "baked_orange_v2",
+            "baked_blue_plastic_bottle_v2"
+        ],
+        "max_steps": 300,
+        "baseline": {
+            "init_xys": [
+                [
+                    -0.25,
+                    0.22
+                ],
+                [
+                    -0.25,
+                    0.3
+                ],
+                [
+                    -0.3,
+                    0.15
+                ]
+            ],
+            "source_obj_id": 0,
+            "target_obj_id": 1
+        },
+        "ood": {
+            "init_xys": [
+                [
+                    -0.25,
+                    0.22
+                ],
+                [
+                    -0.3,
+                    0.15
+                ],
+                [
+                    -0.25,
+                    0.3
+                ]
+            ],
+            "source_obj_id": 0,
+            "target_obj_id": 1
+        }
+    }
+}
